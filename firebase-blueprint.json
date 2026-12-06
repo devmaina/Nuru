@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Visitor contact form or quick chat bot query information.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the visitor"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+          "description": "Verified-format email address"
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 30,
+          "pattern": "^(\\+?[0-9\\s\\-]{9,20})$",
+          "description": "Phone or WhatsApp contact number"
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Subject or source of inquiry"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 2000,
+          "description": "Inquiry message content"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of inquiry"
+        }
+      },
+      "required": ["name", "email", "whatsapp", "message", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "E-commerce checkout order placed for WhatsApp fulfillment and admin tracking.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "school": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "contact": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 30,
+          "pattern": "^(\\+?[0-9\\s\\-]{9,20})$"
+        },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "items": {
+          "type": "array",
+          "description": "Formatted list of selected products/services with quantities and prices"
+        },
+        "total": { "type": "number", "description": "Total order price in KES" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "school", "location", "role", "contact", "items", "total", "createdAt"]
+    }
+  },
+  "firestore": {
+    "inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of visitor inquiries from contact form and quick chat bot."
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of school orders with total pricing."
+    }
+  }
+}

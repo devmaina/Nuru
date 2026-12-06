@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Google Sans Flex", system-ui, -apple-system, sans-serif;
+  --font-display: "Google Sans Flex", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-commerce-black: #0b0b0c;
+  --color-commerce-charcoal: #18181b;
+  --color-amber-gold: #ca8a04;
+  --color-amber-gold-bright: #eab308;
+  --color-amber-gold-dark: #a16207;
+}
+
+body {
+  @apply antialiased bg-white text-zinc-900 font-sans;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
