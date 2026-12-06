@@ -20,6 +20,8 @@ import {
   User as UserIcon,
   Building2,
   ArrowRight,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import {
   HERO_IMAGE,
@@ -43,6 +45,9 @@ import {
 import ProductVisual from './components/ProductVisual';
 import FloatingChat from './components/FloatingChat';
 import AdminPortal from './components/AdminPortal';
+import CampusSuiteApp from './components/CampusSuiteApp';
+import NuruSchoolApp, { NURU_SCHOOL_APP_PLAN } from './components/NuruSchoolApp';
+import { SUITE_SUBSCRIPTION_PLANS } from './data/campusApps';
 import {
   auth,
   db,
@@ -63,6 +68,8 @@ import {
 const View = {
   STORE: 'store',
   SYSTEMS: 'systems',
+  SUITE: 'suite',
+  NURU_APP: 'nuru_app',
   SCHOOLS: 'schools',
   CONTACT: 'contact',
   CHECKOUT: 'checkout',
@@ -178,7 +185,7 @@ export default function App() {
     const productSchema = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      itemListElement: PRODUCTS.map((p, i) => ({
+      itemListElement: [...PRODUCTS, ...SUITE_SUBSCRIPTION_PLANS, NURU_SCHOOL_APP_PLAN].map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
@@ -504,7 +511,9 @@ export default function App() {
 
   const navItems = [
     { view: View.STORE, label: 'Products' },
-    { view: View.SYSTEMS, label: 'Software & Systems' },
+    { view: View.SYSTEMS, label: 'Systems' },
+    { view: View.SUITE, label: 'Campus Apps' },
+    { view: View.NURU_APP, label: 'Nuru School App' },
     { view: View.SCHOOLS, label: 'Schools' },
     { view: View.CONTACT, label: 'Contact' },
     { view: View.ADMIN, label: 'Admin' },
@@ -631,7 +640,7 @@ export default function App() {
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-5 text-sm font-medium">
             {navItems.map((item) => {
               const active = currentView === item.view;
               return (
@@ -669,7 +678,7 @@ export default function App() {
               type="button"
               onClick={() => setIsMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="md:hidden p-2 text-zinc-800 border border-zinc-300 rounded-lg hover:bg-zinc-100"
+              className="lg:hidden p-2 text-zinc-800 border border-zinc-300 rounded-lg hover:bg-zinc-100"
             >
               {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -678,7 +687,7 @@ export default function App() {
 
         {/* Mobile Drawer */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white border-t border-zinc-200 px-4 py-3 space-y-1">
+          <div className="lg:hidden bg-white border-t border-zinc-200 px-4 py-3 space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.view}
@@ -713,16 +722,22 @@ export default function App() {
         {/* FIRST PAGE: Powerful Bright White Hero + Physical Products Only */}
         {currentView === View.STORE && (
           <div>
-            {/* Powerful White Hero */}
-            <section className="bg-white border-b border-zinc-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-stretch">
-                <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
-                  <div className="space-y-5">
-                    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-700">
-                      <span className="w-6 h-0.5 bg-[#ca8a04]" />
-                      <span>Nationwide Institutional Supply</span>
-                    </div>
+            {/* Powerful Hero with Full-Bleed Background Image */}
+            <section className="relative overflow-hidden bg-white border-b border-zinc-200">
+              <img
+                src={HERO_IMAGE}
+                alt="Nuru School Solutions custom notebooks, brass seal, STEM robotics kit, and institutional stationery"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-white via-white/92 to-white/35 lg:to-white/15"
+              />
 
+              <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-end">
+                <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
+                  <div className="space-y-5">
                     <h1
                       className="font-display font-extrabold tracking-tight leading-[1.05] text-zinc-950"
                       style={{
@@ -736,14 +751,14 @@ export default function App() {
                       </span>
                     </h1>
 
-                    <p className="text-base sm:text-lg text-zinc-600 max-w-xl leading-relaxed">
+                    <p className="text-base sm:text-lg text-zinc-800 max-w-xl leading-relaxed font-medium">
                       Crest-proofed signage, PVC IDs, seals, registers, uniforms, and awards—crafted to last and delivered direct to campuses across all 47 counties.
                     </p>
 
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <a
                         href="#products-catalog"
-                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#eab308] text-[#0b0b0c] text-sm font-bold rounded-lg hover:bg-[#0b0b0c] hover:text-white transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#eab308] text-[#0b0b0c] text-sm font-bold rounded-lg hover:bg-[#0b0b0c] hover:text-white transition-colors whitespace-nowrap shadow-sm"
                       >
                         <span>Order for Your School</span>
                         <ArrowRight size={16} />
@@ -751,7 +766,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => navigate(View.SYSTEMS)}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-white border border-zinc-300 text-zinc-900 text-sm font-semibold rounded-lg hover:border-zinc-900 hover:bg-zinc-50 transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/95 border border-zinc-300 text-zinc-900 text-sm font-semibold rounded-lg hover:border-zinc-900 hover:bg-white transition-colors whitespace-nowrap shadow-sm"
                       >
                         <span>Explore System Subscriptions</span>
                         <ArrowUpRight size={16} />
@@ -760,51 +775,24 @@ export default function App() {
                   </div>
 
                   {/* Quantitative Commercial Strip */}
-                  <div className="grid grid-cols-3 gap-6 pt-6 border-t border-zinc-200">
+                  <div className="grid grid-cols-3 gap-6 pt-6 border-t border-zinc-300/80 max-w-lg">
                     <div>
                       <p className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-zinc-950">
                         {PHYSICAL_PRODUCTS.length}+
                       </p>
-                      <p className="text-xs text-zinc-600 mt-0.5">Crest-Ready Items</p>
+                      <p className="text-xs font-medium text-zinc-700 mt-0.5">Crest-Ready Items</p>
                     </div>
                     <div>
                       <p className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-zinc-950">
                         47
                       </p>
-                      <p className="text-xs text-zinc-600 mt-0.5">Counties Delivered</p>
+                      <p className="text-xs font-medium text-zinc-700 mt-0.5">Counties Delivered</p>
                     </div>
                     <div>
                       <p className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-zinc-950">
                         3–7d
                       </p>
-                      <p className="text-xs text-zinc-600 mt-0.5">Print Turnaround</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6">
-                  <div className="h-72 sm:h-96 lg:h-full min-h-[360px] rounded-2xl overflow-hidden border border-zinc-200 shadow-xl bg-zinc-950 relative">
-                    <img
-                      src={HERO_IMAGE}
-                      alt="Nuru School Solutions custom notebooks, brass seal, STEM robotics kit, and institutional stationery"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 sm:p-6 flex items-end justify-between gap-4">
-                      <div>
-                        <p className="text-[11px] font-mono uppercase tracking-wider text-[#eab308]">
-                          Crest-Proofed Quality
-                        </p>
-                        <p className="text-sm font-semibold text-white mt-0.5">
-                          Crests, Seals, Registers, IDs &amp; Awards
-                        </p>
-                      </div>
-                      <a
-                        href="#products-catalog"
-                        className="px-3.5 py-2 bg-[#eab308] text-[#0b0b0c] text-xs font-bold rounded-lg whitespace-nowrap shrink-0 hover:bg-white transition-colors"
-                      >
-                        Shop Now
-                      </a>
+                      <p className="text-xs font-medium text-zinc-700 mt-0.5">Print Turnaround</p>
                     </div>
                   </div>
                 </div>
@@ -910,13 +898,29 @@ export default function App() {
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => navigate(View.CONTACT)}
-                    className="px-5 py-3 bg-[#0b0b0c] text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-[#eab308] hover:text-[#0b0b0c] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
-                  >
-                    Get a Live Demo
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => navigate(View.NURU_APP)}
+                      className="px-5 py-3 bg-[#eab308] text-[#0b0b0c] text-xs sm:text-sm font-bold rounded-lg hover:bg-[#0b0b0c] hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      Launch Nuru School App
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate(View.SUITE)}
+                      className="px-5 py-3 bg-white border border-zinc-300 text-zinc-900 text-xs sm:text-sm font-bold rounded-lg hover:border-zinc-900 transition-colors whitespace-nowrap"
+                    >
+                      Explore Campus Apps
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate(View.CONTACT)}
+                      className="px-5 py-3 bg-[#0b0b0c] text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-[#eab308] hover:text-[#0b0b0c] transition-colors whitespace-nowrap"
+                    >
+                      Get a Live Demo
+                    </button>
+                  </div>
                 </div>
 
                 {/* System Filter Tabs + Subscription Billing Cycle Switcher */}
@@ -1101,6 +1105,32 @@ export default function App() {
               </div>
             </section>
           </div>
+        )}
+
+        {/* DEDICATED MAJOR APP: Nuru Campus Suite (30+ In-Apps & Interactive Role Portals) */}
+        {currentView === View.SUITE && (
+          <CampusSuiteApp
+            billingCycle={billingCycle}
+            setBillingCycle={setBillingCycle}
+            addToCart={addToCart}
+            updateQuantity={updateQuantity}
+            getCartQuantity={getCartQuantity}
+            handleShare={handleShare}
+            onBookDemo={() => navigate(View.CONTACT)}
+          />
+        )}
+
+        {/* DEDICATED MAJOR APP: Nuru School App (All-Round Connected School OS) */}
+        {currentView === View.NURU_APP && (
+          <NuruSchoolApp
+            billingCycle={billingCycle}
+            setBillingCycle={setBillingCycle}
+            addToCart={addToCart}
+            updateQuantity={updateQuantity}
+            getCartQuantity={getCartQuantity}
+            handleShare={handleShare}
+            onBookDemo={() => navigate(View.CONTACT)}
+          />
         )}
 
         {/* DEDICATED PAGE: Schools, Backlinks & Institutional Capabilities */}
@@ -1836,6 +1866,24 @@ export default function App() {
               <li>
                 <button
                   type="button"
+                  onClick={() => navigate(View.SUITE)}
+                  className="hover:text-white transition-colors"
+                >
+                  Campus Apps Suite
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate(View.NURU_APP)}
+                  className="hover:text-white transition-colors"
+                >
+                  Nuru School App
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => navigate(View.SCHOOLS)}
                   className="hover:text-white transition-colors"
                 >
@@ -1904,6 +1952,33 @@ export default function App() {
           &copy; {new Date().getFullYear()} Nuru School Solutions. All rights reserved.
         </div>
       </footer>
+
+      {/* Left Viewport Top & Bottom Scroll Arrows */}
+      <div className="fixed left-3 sm:left-5 bottom-5 z-40 flex flex-col gap-1.5">
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll to top"
+          title="Scroll to top"
+          className="w-10 h-10 rounded-full bg-white/95 text-zinc-900 border border-zinc-200 shadow-md hover:bg-[#0b0b0c] hover:text-[#eab308] hover:border-[#0b0b0c] transition-colors flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eab308]"
+        >
+          <ArrowUp size={16} />
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            window.scrollTo({
+              top: document.documentElement.scrollHeight,
+              behavior: 'smooth',
+            })
+          }
+          aria-label="Scroll to bottom"
+          title="Scroll to bottom"
+          className="w-10 h-10 rounded-full bg-white/95 text-zinc-900 border border-zinc-200 shadow-md hover:bg-[#0b0b0c] hover:text-[#eab308] hover:border-[#0b0b0c] transition-colors flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eab308]"
+        >
+          <ArrowDown size={16} />
+        </button>
+      </div>
 
       {/* Floating Quick-Query Bot & WhatsApp Capture */}
       <FloatingChat />
