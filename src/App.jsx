@@ -47,6 +47,8 @@ import FloatingChat from './components/FloatingChat';
 import AdminPortal from './components/AdminPortal';
 import CampusSuiteApp from './components/CampusSuiteApp';
 import NuruSchoolApp, { NURU_SCHOOL_APP_PLAN } from './components/NuruSchoolApp';
+import StemLabApp from './components/StemLabApp';
+import RoboticsLabApp from './components/RoboticsLabApp';
 import { SUITE_SUBSCRIPTION_PLANS } from './data/campusApps';
 import {
   auth,
@@ -70,6 +72,8 @@ const View = {
   SYSTEMS: 'systems',
   SUITE: 'suite',
   NURU_APP: 'nuru_app',
+  STEM_APP: 'stem_app',
+  ROBOTICS_APP: 'robotics_app',
   SCHOOLS: 'schools',
   CONTACT: 'contact',
   CHECKOUT: 'checkout',
@@ -512,8 +516,10 @@ export default function App() {
   const navItems = [
     { view: View.STORE, label: 'Products' },
     { view: View.SYSTEMS, label: 'Systems' },
-    { view: View.SUITE, label: 'Campus Apps' },
     { view: View.NURU_APP, label: 'Nuru School App' },
+    { view: View.STEM_APP, label: 'STEM App' },
+    { view: View.ROBOTICS_APP, label: 'Robotics App' },
+    { view: View.SUITE, label: 'Campus Apps' },
     { view: View.SCHOOLS, label: 'Schools' },
     { view: View.CONTACT, label: 'Contact' },
     { view: View.ADMIN, label: 'Admin' },
@@ -640,7 +646,7 @@ export default function App() {
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
-          <nav className="hidden lg:flex items-center gap-5 text-sm font-medium">
+          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-medium">
             {navItems.map((item) => {
               const active = currentView === item.view;
               return (
@@ -678,7 +684,7 @@ export default function App() {
               type="button"
               onClick={() => setIsMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="lg:hidden p-2 text-zinc-800 border border-zinc-300 rounded-lg hover:bg-zinc-100"
+              className="xl:hidden p-2 text-zinc-800 border border-zinc-300 rounded-lg hover:bg-zinc-100"
             >
               {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -687,7 +693,7 @@ export default function App() {
 
         {/* Mobile Drawer */}
         {isMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-zinc-200 px-4 py-3 space-y-1">
+          <div className="xl:hidden bg-white border-t border-zinc-200 px-4 py-3 space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.view}
@@ -898,27 +904,34 @@ export default function App() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto shrink-0">
                     <button
                       type="button"
                       onClick={() => navigate(View.NURU_APP)}
-                      className="px-5 py-3 bg-[#eab308] text-[#0b0b0c] text-xs sm:text-sm font-bold rounded-lg hover:bg-[#0b0b0c] hover:text-white transition-colors whitespace-nowrap"
+                      className="px-4 py-2.5 bg-[#eab308] text-[#0b0b0c] text-xs font-bold rounded-lg hover:bg-[#0b0b0c] hover:text-white transition-colors whitespace-nowrap"
                     >
-                      Launch Nuru School App
+                      Open Nuru School App
                     </button>
                     <button
                       type="button"
-                      onClick={() => navigate(View.SUITE)}
-                      className="px-5 py-3 bg-white border border-zinc-300 text-zinc-900 text-xs sm:text-sm font-bold rounded-lg hover:border-zinc-900 transition-colors whitespace-nowrap"
+                      onClick={() => navigate(View.STEM_APP)}
+                      className="px-4 py-2.5 bg-white border border-zinc-300 text-zinc-900 text-xs font-bold rounded-lg hover:border-zinc-900 transition-colors whitespace-nowrap"
                     >
-                      Explore Campus Apps
+                      STEM App
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate(View.ROBOTICS_APP)}
+                      className="px-4 py-2.5 bg-white border border-zinc-300 text-zinc-900 text-xs font-bold rounded-lg hover:border-zinc-900 transition-colors whitespace-nowrap"
+                    >
+                      Robotics App
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate(View.CONTACT)}
-                      className="px-5 py-3 bg-[#0b0b0c] text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-[#eab308] hover:text-[#0b0b0c] transition-colors whitespace-nowrap"
+                      className="px-4 py-2.5 bg-[#0b0b0c] text-white text-xs font-bold rounded-lg hover:bg-[#eab308] hover:text-[#0b0b0c] transition-colors whitespace-nowrap"
                     >
-                      Get a Live Demo
+                      Get Demo
                     </button>
                   </div>
                 </div>
@@ -1123,6 +1136,32 @@ export default function App() {
         {/* DEDICATED MAJOR APP: Nuru School App (All-Round Connected School OS) */}
         {currentView === View.NURU_APP && (
           <NuruSchoolApp
+            billingCycle={billingCycle}
+            setBillingCycle={setBillingCycle}
+            addToCart={addToCart}
+            updateQuantity={updateQuantity}
+            getCartQuantity={getCartQuantity}
+            handleShare={handleShare}
+            onBookDemo={() => navigate(View.CONTACT)}
+          />
+        )}
+
+        {/* DEDICATED APP: Nuru STEM Science Lab App */}
+        {currentView === View.STEM_APP && (
+          <StemLabApp
+            billingCycle={billingCycle}
+            setBillingCycle={setBillingCycle}
+            addToCart={addToCart}
+            updateQuantity={updateQuantity}
+            getCartQuantity={getCartQuantity}
+            handleShare={handleShare}
+            onBookDemo={() => navigate(View.CONTACT)}
+          />
+        )}
+
+        {/* DEDICATED APP: Nuru Robotics & Coding Lab App */}
+        {currentView === View.ROBOTICS_APP && (
+          <RoboticsLabApp
             billingCycle={billingCycle}
             setBillingCycle={setBillingCycle}
             addToCart={addToCart}
@@ -1879,6 +1918,24 @@ export default function App() {
                   className="hover:text-white transition-colors"
                 >
                   Nuru School App
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate(View.STEM_APP)}
+                  className="hover:text-white transition-colors"
+                >
+                  STEM Science App
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate(View.ROBOTICS_APP)}
+                  className="hover:text-white transition-colors"
+                >
+                  Robotics &amp; Coding App
                 </button>
               </li>
               <li>

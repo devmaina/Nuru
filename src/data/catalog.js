@@ -22,8 +22,8 @@ export const CATEGORIES = [
 export const SYSTEM_CATEGORIES = [
   'All Systems',
   'School ERP',
-  'STEM & Robotics',
-  'EdTech Hardware',
+  'STEM Labs',
+  'Robotics',
 ];
 
 export const SUBSCRIPTION_CYCLES = [
@@ -78,50 +78,50 @@ export const SYSTEM_PRODUCTS = [
   },
   {
     id: 'stem-lab-system',
-    name: 'STEM & Robotics Lab System',
-    category: 'STEM & Robotics',
-    productType: 'system',
-    subscriptionPrices: {
-      monthly: 11500,
-      termly: 32000,
-      annual: 96000,
-    },
-    price: 96000,
-    unit: 'Managed Lab Subscription',
-    image: stemLabImg,
-    visualType: 'stem',
-    featured: true,
-    description:
-      'Turnkey K-12 STEM lab subscription with robotics kits, microcontrollers, microscopes, sensor arrays, and CBC practical updates.',
-    specs: [
-      'Programmable microcontroller & robotics chassis kits (10 stations)',
-      'Optical microscopes, science lab glassware & safety gear',
-      'Termly CBC/CBE coding & engineering curriculum updates',
-      'Rugged lockable modular cases plus teacher onboarding',
-      'IoT weather, light, ultrasonic & temperature sensor arrays',
-      'Ongoing hardware warranty, spare parts & termly replenishment',
-    ],
-  },
-  {
-    id: 'interactive-smart-whiteboard',
-    name: 'Interactive Smart Whiteboard System',
-    category: 'EdTech Hardware',
+    name: 'STEM Science Lab System',
+    category: 'STEM Labs',
     productType: 'system',
     subscriptionPrices: {
       monthly: 8500,
       termly: 24000,
-      annual: 78000,
+      annual: 68000,
     },
-    price: 78000,
-    unit: 'Managed Classroom Subscription',
-    visualType: 'smartboard',
+    price: 68000,
+    unit: 'Managed STEM Lab Plan',
+    image: stemLabImg,
+    visualType: 'stem',
+    featured: true,
     description:
-      '65-inch 4K touchscreen classroom display subscription with interactive teaching software, mounting, and on-site servicing.',
+      'Turnkey K-12 science lab subscription covering optical microscopes, chemistry titration apparatus, physics sensor probes, and CBC practical updates.',
     specs: [
-      'Multi-touch 4K anti-glare panel for bright classrooms',
-      'Offline & online learning platform integration with updates',
-      'Includes heavy-duty wall bracket, installation & surge protection',
-      'Priority swap warranty and software maintenance included',
+      'Optical microscopes, glassware & digital science sensor probes',
+      'Virtual physics, chemistry & biology simulation workbenches',
+      'Termly CBC/CBE laboratory guides and reagent replenishment',
+      'Full apparatus warranty & teacher lab onboarding included',
+    ],
+  },
+  {
+    id: 'robotics-lab-system',
+    name: 'Robotics & Coding Lab System',
+    category: 'Robotics',
+    productType: 'system',
+    subscriptionPrices: {
+      monthly: 9500,
+      termly: 26500,
+      annual: 76000,
+    },
+    price: 76000,
+    unit: 'Managed Robotics Plan',
+    image: stemLabImg,
+    visualType: 'stem',
+    featured: true,
+    description:
+      'Dedicated school robotics subscription with programmable microcontrollers, autonomous rover kits, ultrasonic sensors, and coding challenges.',
+    specs: [
+      '10-station microcontroller & autonomous rover chassis kits',
+      'Ultrasonic, IR line-following, servo & IoT telemetry sensors',
+      'Block-based & Python robotics curriculum for junior & senior school',
+      'Competition team mentorship & spare parts replacement',
     ],
   },
   {
@@ -198,6 +198,22 @@ export const PHYSICAL_PRODUCTS = [
       'Custom crest-engraved front acrylic podium panel',
       '3 gold-finish academic excellence trophies',
       '10 ribboned merit medals and 2 wooden recognition plaques',
+    ],
+  },
+  {
+    id: 'interactive-smart-whiteboard',
+    name: 'Interactive Smart Whiteboard (65" 4K)',
+    category: 'Classroom Supplies',
+    price: 145000,
+    unit: '65-Inch Touchscreen Display',
+    visualType: 'smartboard',
+    featured: true,
+    description:
+      'Commercial 65-inch 4K multi-touch classroom display with built-in lesson annotation, wireless casting, and heavy-duty wall bracket.',
+    specs: [
+      'Anti-glare 20-point touchscreen built for bright classrooms',
+      'Includes wall mount, surge protector & on-site installation',
+      'Dual OS ready with offline CBC teaching tools preloaded',
     ],
   },
   {

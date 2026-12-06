@@ -5,7 +5,9 @@ import {
   Award,
   BookOpen,
   Bus,
+  Calendar,
   CheckCircle2,
+  CheckSquare,
   ClipboardCheck,
   CreditCard,
   FileText,
@@ -127,10 +129,25 @@ const APP_MODULES = [
   { id: 'students', label: 'Students & 360', icon: Users },
   { id: 'attendance', label: 'Roll Call & Gate', icon: ClipboardCheck },
   { id: 'academics', label: 'CBC & Reports', icon: FileText },
+  { id: 'exams', label: 'Homework & Exams', icon: CheckSquare },
+  { id: 'timetables', label: 'Timetables & Duty', icon: Calendar },
   { id: 'fees', label: 'Fees & M-Pesa', icon: CreditCard },
   { id: 'logistics', label: 'Boarding & Bus', icon: Bus },
   { id: 'assets', label: 'Library & STEM', icon: BookOpen },
   { id: 'comms', label: 'Staff & Notices', icon: Megaphone },
+];
+
+const INITIAL_TASKS = [
+  { id: 't1', subject: 'Mathematics', title: 'Linear Equations Problem Set 4', due: 'Fri · 14:00', completed: true },
+  { id: 't2', subject: 'Integrated Science', title: 'Titration Lab Pre-Work Quiz', due: 'Mon · 09:00', completed: false },
+  { id: 't3', subject: 'English', title: 'Argumentative Essay Draft', due: 'Wed · 16:00', completed: false },
+];
+
+const INITIAL_DUTY_ROSTER = [
+  { day: 'Monday', teacher: 'Mr. Peter Mwangi', zone: 'Main Gate & Assembly', covered: true },
+  { day: 'Tuesday', teacher: 'Ms. Grace Njeri', zone: 'Prep Wing & Dining', covered: true },
+  { day: 'Wednesday', teacher: 'Mr. Kevin Ouma', zone: 'Science Block & Bus Bay', covered: true },
+  { day: 'Thursday', teacher: 'Ms. Beatrice Chepkwony', zone: 'Library & Evening Prep', covered: false },
 ];
 
 function computeMean(scores) {
@@ -168,6 +185,8 @@ export default function NuruSchoolApp({
     'Route B · Westlands': true,
     'Route C · Kilimani': false,
   });
+  const [tasks, setTasks] = useState(INITIAL_TASKS);
+  const [dutyRoster, setDutyRoster] = useState(INITIAL_DUTY_ROSTER);
 
   // Forms inside workspace
   const [admitName, setAdmitName] = useState('');
@@ -1177,6 +1196,122 @@ export default function NuruSchoolApp({
                         <p className="text-xs text-zinc-600 leading-relaxed">{n.body}</p>
                       </div>
                     ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 09. HOMEWORK & ONLINE EXAMS */}
+              {activeModule === 'exams' && (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="text-lg font-bold text-zinc-950">
+                        Assignments, Homework &amp; Online Exams
+                      </h2>
+                      <p className="text-xs text-zinc-600">
+                        Tracking digital submissions for <span className="font-bold">{selectedLearner.name}</span>.
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs font-bold text-[#a16207]">
+                      {tasks.filter((t) => t.completed).length} / {tasks.length} Turned In
+                    </span>
+                  </div>
+
+                  <div className="grid sm:grid-cols-3 gap-4">
+                    {tasks.map((task) => (
+                      <div
+                        key={task.id}
+                        className="border border-zinc-200 rounded-xl p-4 bg-white flex flex-col justify-between gap-3"
+                      >
+                        <div className="space-y-1">
+                          <p className="text-[11px] font-mono text-[#a16207]">
+                            {task.subject} · Due {task.due}
+                          </p>
+                          <p className="text-sm font-bold text-zinc-950">{task.title}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setTasks((prev) =>
+                              prev.map((row) =>
+                                row.id === task.id
+                                  ? { ...row, completed: !row.completed }
+                                  : row
+                              )
+                            )
+                          }
+                          className={`w-full py-2 text-xs font-bold rounded-lg transition-colors ${
+                            task.completed
+                              ? 'bg-[#0b0b0c] text-[#eab308]'
+                              : 'bg-[#eab308] text-[#0b0b0c] hover:bg-[#0b0b0c] hover:text-white'
+                          }`}
+                        >
+                          {task.completed ? 'Submitted & Graded' : 'Mark Turned In'}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 10. TIMETABLES & TEACHER DUTY ROSTER */}
+              {activeModule === 'timetables' && (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="text-lg font-bold text-zinc-950">
+                        Weekly Staff Duty Roster &amp; Relief Cover
+                      </h2>
+                      <p className="text-xs text-zinc-600">
+                        Confirm teacher duty check-ins across campus blocks and evening prep.
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs font-bold text-zinc-700">
+                      {dutyRoster.filter((d) => d.covered).length} / {dutyRoster.length} Confirmed
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto border border-zinc-200 rounded-xl">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-600">
+                        <tr>
+                          <th className="px-4 py-3 font-semibold">Day</th>
+                          <th className="px-4 py-3 font-semibold">Assigned Teacher</th>
+                          <th className="px-4 py-3 font-semibold">Campus Zone</th>
+                          <th className="px-4 py-3 font-semibold text-right">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-zinc-100">
+                        {dutyRoster.map((row) => (
+                          <tr key={row.day} className="hover:bg-zinc-50/60">
+                            <td className="px-4 py-3 font-bold text-zinc-950">{row.day}</td>
+                            <td className="px-4 py-3 text-zinc-800">{row.teacher}</td>
+                            <td className="px-4 py-3 text-zinc-600">{row.zone}</td>
+                            <td className="px-4 py-3 text-right">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setDutyRoster((prev) =>
+                                    prev.map((d) =>
+                                      d.day === row.day
+                                        ? { ...d, covered: !d.covered }
+                                        : d
+                                    )
+                                  )
+                                }
+                                className={`px-3 py-1 font-bold rounded-md whitespace-nowrap transition-colors ${
+                                  row.covered
+                                    ? 'bg-[#0b0b0c] text-[#eab308]'
+                                    : 'bg-[#eab308] text-[#0b0b0c]'
+                                }`}
+                              >
+                                {row.covered ? 'Checked In' : 'Confirm Duty'}
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               )}
